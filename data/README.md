@@ -1,6 +1,6 @@
 # Input Data and Provenance
 
-This code example reads derived fold metrics and latency arrays. Input redistribution is pending clearance. The original images, annotation files, model checkpoints and deployment assets are outside the repository scope.
+This code example reads derived fold metrics and latency arrays. The four derived latency arrays are included. The original accuracy input is unavailable. The original images, annotation files, model checkpoints and deployment assets are outside the repository scope.
 
 | Analysis | Expected input | Source and status |
 | --- | --- | --- |

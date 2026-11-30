@@ -3,6 +3,3 @@ __pycache__/
 *.py[cod]
 generated/
 /data/FOLD_M_1.csv
-/data/latency/*.npy
-/results/
-/figures/

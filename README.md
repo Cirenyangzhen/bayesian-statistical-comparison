@@ -31,9 +31,21 @@ The historical accuracy report did not record a Monte Carlo seed. One rerun of t
 
 In both latency reruns, all 10,000 Monte Carlo draws placed RTMDet more than 10 ms above YOLO. The percentages are finite-simulation estimates under the stated approximation.
 
+![Paired fold accuracy and Bayesian sign-test probabilities](figures/bayesian_analysis_accuracy.png)
+
+**Figure 1.** Paired mAP@0.5 across five folds and the historical probabilities for practical superiority and equivalence.
+
+![Workstation ONNX latency and posterior difference](figures/bayesian_analysis_onnx.png)
+
+**Figure 2.** Workstation ONNX latency distributions and the approximate distribution of RTMDet minus YOLO mean latency.
+
+![Raspberry Pi sustained latency and posterior difference](figures/bayesian_analysis_pi_final.png)
+
+**Figure 3.** Raspberry Pi 5 sustained latency distributions and the approximate mean difference relative to the ±10 ms ROPE.
+
 ## Reproducibility
 
-Use Python 3.12.6. In an isolated environment, install the [pinned dependencies](requirements.txt). Consult the [input manifest](data/README.md) for exact filenames and provenance. Use input files you have permission to access.
+Use Python 3.12.6. In an isolated environment, install the [pinned dependencies](requirements.txt). Consult the [input manifest](data/README.md) for exact filenames and provenance. The four latency arrays are included. The original accuracy CSV is unavailable, so that command requires a separately obtained original input.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -50,7 +62,7 @@ Each command accepts `--data-dir` and `--output-dir`. The default input director
 | Workstation ONNX | `bayesian_latency_results_unpaired.txt` | `bayesian_analysis_onnx` |
 | Raspberry Pi sustained | `bayesian_latency_pi_results.txt` | `bayesian_analysis_pi_final` |
 
-The accuracy script fixes the formerly implicit sampling seed to 42. Small differences from any historical unseeded posterior estimate are possible. The latency scripts retain the original seed of 42. The original reports and figures are retained in the local review copy pending release clearance. No model fitting or hardware rerun is required to repeat these statistical calculations from the input files.
+The accuracy script fixes the formerly implicit sampling seed to 42. Small differences from any historical unseeded posterior estimate are possible. The latency scripts retain the original seed of 42. No model fitting or hardware rerun is required to repeat these statistical calculations from the input files.
 
 ## Limitations
 
