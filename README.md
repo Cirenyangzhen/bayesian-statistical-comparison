@@ -23,11 +23,11 @@ Accuracy was evaluated on five scene-grouped validation folds. Each fold pairs R
 
 | Analysis | YOLO | RTMDet | RTMDet minus YOLO | Practical equivalence | Evidence |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Paired accuracy | 0.7680 | 0.7938 | +0.0258 mAP@0.5 | 96.93% historical | The rounded report table yields the listed descriptive values, 4/5 within ROPE, and 96.85% equivalence at seed 42. Original CSV unavailable. |
+| Paired accuracy | 0.7680 | 0.7938 | +0.0258 mAP@0.5 | 96.85% (seed 42) | Rerun from the archived fold metrics. Four of five paired differences were within the ROPE. The historical run reported 96.93%. |
 | Workstation ONNX | 88.25 ms | 139.20 ms | +50.95 ms, 95% interval [49.61, 52.29] ms | 0.00% | Reproduced with archived inputs. |
 | Raspberry Pi 5 sustained ONNX | 230.17 ms | 380.26 ms | +150.09 ms, 95% interval [145.30, 154.87] ms | 0.00% | Reproduced with original arrays. |
 
-The historical accuracy report did not record a Monte Carlo seed. One rerun of the unmodified script on the rounded values gave 96.936%. In a sensitivity check on the same rounded table at seed 42, a prior weight of 0.5 gave 95.61%, and weight 2 gave 98.39%. The 0.08 percentage-point difference between its equivalence estimate and the seeded cross-check is consistent with ordinary Monte Carlo variation. The rounded table is secondary evidence; the original CSV is needed for exact input replication.
+The included accuracy input was reassembled from archived cross-validation CSVs. The three YOLO seed scores are averaged within each fold, then paired with the RTMDet mask mAP@0.5 for the same fold. All ten resulting scores match the historical report at its displayed precision. The historical report did not record a Monte Carlo seed, so the fixed-seed rerun is reported separately from the historical 96.93% estimate.
 
 In both latency reruns, all 10,000 Monte Carlo draws placed RTMDet more than 10 ms above YOLO. The percentages are finite-simulation estimates under the stated approximation.
 
@@ -45,7 +45,7 @@ In both latency reruns, all 10,000 Monte Carlo draws placed RTMDet more than 10 
 
 ## Reproducibility
 
-Use Python 3.12.6. In an isolated environment, install the [pinned dependencies](requirements.txt). Consult the [input manifest](data/README.md) for exact filenames and provenance. The four latency arrays are included. The original accuracy CSV is unavailable, so that command requires a separately obtained original input.
+Use Python 3.12.6. In an isolated environment, install the [pinned dependencies](requirements.txt). Consult the [input manifest](data/README.md) for exact filenames and provenance. The reconstructed [accuracy input](data/FOLD_M_1.csv) and all four latency arrays are included. All three commands run with the bundled inputs.
 
 ```bash
 python -m pip install -r requirements.txt
